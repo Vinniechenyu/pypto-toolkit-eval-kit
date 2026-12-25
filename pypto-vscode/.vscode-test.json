@@ -1,0 +1,38 @@
+[
+  {
+    "label": "gm-memory",
+    "files": "dist/test/gm-memory/**/*.test.js",
+    "launchArgs": [
+      "--disable-extensions",
+      "--disable-updates",
+      "--disable-telemetry"
+    ],
+    "mocha": {
+      "timeout": 20000
+    }
+  },
+  {
+    "label": "fourcol",
+    "files": "dist/test/fourcol/**/*.test.js",
+    "launchArgs": [
+      "--disable-extensions",
+      "--disable-updates",
+      "--disable-telemetry"
+    ],
+    "mocha": {
+      "timeout": 300000
+    }
+  },
+  {
+    "label": "semantic-cache",
+    "files": "dist/test/semantic-cache/**/*.test.js",
+    "launchArgs": [
+      "--disable-extensions",
+      "--disable-updates",
+      "--disable-telemetry"
+    ],
+    "mocha": {
+      "timeout": 60000
+    }
+  }
+]

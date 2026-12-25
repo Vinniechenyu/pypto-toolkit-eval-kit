@@ -1,0 +1,385 @@
+# Copyright (c) 2026 Huawei Technologies Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# -----------------------------------------------------------------------------------------------------------
+
+"@pypto/data-compress":
+  url: https://www.npmjs.com/package/@pypto/data-compress
+  version: v0.0.8
+  license: ISC
+  type: run
+
+"@pypto/native-layout":
+  url: https://www.npmjs.com/package/@pypto/native-layout
+  version: v0.0.1
+  license: MIT
+  type: run
+
+"@antv/g6":
+  url: https://github.com/antvis/g6
+  version: v5.1.1
+  license: MIT
+  type: run
+
+"@devui-design/icons":
+  url: https://www.npmjs.com/package/@devui-design/icons
+  version: v1.4.0
+  license: MIT
+  type: run
+
+"@material/material-color-utilities":
+  url: https://github.com/material-foundation/material-color-utilities
+  version: v0.3.0
+  license: Apache-2.0
+  type: run
+
+"@types/vscode":
+  url: https://github.com/DefinitelyTyped/DefinitelyTyped
+  version: v1.136.0
+  license: MIT
+  type: run
+
+"@vue-flow/core":
+  url: https://github.com/bcakmakoglu/vue-flow
+  version: v1.48.2
+  license: MIT
+  type: run
+
+"bignumber.js":
+  url: https://github.com/MikeMcl/bignumber.js
+  version: v9.3.1
+  license: MIT
+  type: run
+
+"core-js":
+  url: https://github.com/zloirock/core-js
+  version: v3.50.0
+  license: MIT
+  type: run
+
+"csv-parse":
+  url: https://github.com/adaltas/node-csv
+  version: v7.0.2
+  license: MIT
+  type: run
+
+"dayjs":
+  url: https://github.com/iamkun/dayjs
+  version: v1.11.23
+  license: MIT
+  type: run
+
+"devui-theme":
+  url: https://github.com/DevCloudFE/vue-devui
+  version: v0.1.0
+  license: MIT
+  type: run
+
+"diff":
+  url: https://github.com/kpdecker/jsdiff
+  version: v8.0.4
+  license: BSD-3-Clause
+  type: run
+
+"elkjs":
+  url: https://github.com/kieler/elkjs
+  version: v0.8.2
+  license: EPL-2.0
+  type: run
+
+"i18next":
+  url: https://github.com/i18next/i18next
+  version: v26.4.2
+  license: MIT
+  type: run
+
+"inversify":
+  url: https://github.com/inversify/InversifyJS
+  version: v6.2.2
+  license: MIT
+  type: run
+
+"lodash":
+  url: https://github.com/lodash/lodash
+  version: v4.18.1
+  license: MIT
+  type: run
+
+"lodash-es":
+  url: https://github.com/lodash/lodash
+  version: v4.18.1
+  license: MIT
+  type: run
+
+"monaco-editor":
+  url: https://github.com/microsoft/monaco-editor
+  version: v0.52.2
+  license: MIT
+  type: run
+
+"reflect-metadata":
+  url: https://github.com/rbuckton/reflect-metadata
+  version: v0.2.2
+  license: Apache-2.0
+  type: run
+
+"sprotty":
+  url: https://github.com/eclipse-sprotty/sprotty
+  version: v1.4.0
+  license: (EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0)
+  type: run
+
+"sprotty-elk":
+  url: https://github.com/eclipse-sprotty/sprotty
+  version: v1.4.0
+  license: (EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0)
+  type: run
+
+"sprotty-protocol":
+  url: https://github.com/eclipse-sprotty/sprotty
+  version: v1.4.0
+  license: (EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0)
+  type: run
+
+"sql.js":
+  url: https://github.com/sql-js/sql.js
+  version: v1.14.2
+  license: MIT
+  type: run
+
+"stream-chain":
+  url: https://github.com/uhop/stream-chain
+  version: v3.6.3
+  license: BSD-3-Clause
+  type: run
+
+"stream-json":
+  url: https://github.com/uhop/stream-json
+  version: v2.1.0
+  license: BSD-3-Clause
+  type: run
+
+"vue":
+  url: https://github.com/vuejs/core
+  version: v3.5.21
+  license: MIT
+  type: run
+
+"vue-devui":
+  url: https://github.com/DevCloudFE/vue-devui
+  version: v1.6.37-alpha.3
+  license: MIT
+  type: run
+
+"vue-i18n":
+  url: https://github.com/intlify/vue-i18n
+  version: v11.4.26
+  license: MIT
+  type: run
+
+"@commitlint/cli":
+  url: https://github.com/conventional-changelog/commitlint
+  version: v21.2.2
+  license: MIT
+  type: build
+
+"@commitlint/config-conventional":
+  url: https://github.com/conventional-changelog/commitlint
+  version: v21.2.2
+  license: MIT
+  type: build
+
+"@tsconfig/node20":
+  url: https://github.com/tsconfig/bases
+  version: v20.1.10
+  license: MIT
+  type: build
+
+"@types/lodash":
+  url: https://github.com/DefinitelyTyped/DefinitelyTyped
+  version: v4.17.25
+  license: MIT
+  type: build
+
+"@types/mocha":
+  url: https://github.com/DefinitelyTyped/DefinitelyTyped
+  version: v10.0.10
+  license: MIT
+  type: build
+
+"@types/node":
+  url: https://github.com/DefinitelyTyped/DefinitelyTyped
+  version: v22.20.2
+  license: MIT
+  type: build
+
+"@types/sql.js":
+  url: https://github.com/DefinitelyTyped/DefinitelyTyped
+  version: v1.4.11
+  license: MIT
+  type: build
+
+"@typescript-eslint/eslint-plugin":
+  url: https://github.com/typescript-eslint/typescript-eslint
+  version: v8.69.0
+  license: MIT
+  type: build
+
+"@typescript-eslint/parser":
+  url: https://github.com/typescript-eslint/typescript-eslint
+  version: v8.69.0
+  license: MIT
+  type: build
+
+"@vitejs/plugin-vue":
+  url: https://github.com/vitejs/vite-plugin-vue
+  version: v6.0.8
+  license: MIT
+  type: build
+
+"@vue/eslint-config-typescript":
+  url: https://github.com/vuejs/eslint-config-typescript
+  version: v14.9.0
+  license: MIT
+  type: build
+
+"@vue/tsconfig":
+  url: https://github.com/vuejs/tsconfig
+  version: v0.5.1
+  license: MIT
+  type: build
+
+"concurrently":
+  url: https://github.com/open-cli-tools/concurrently
+  version: v9.2.4
+  license: MIT
+  type: build
+
+"eslint":
+  url: https://github.com/eslint/eslint
+  version: v9.39.5
+  license: MIT
+  type: build
+
+"eslint-plugin-vue":
+  url: https://github.com/vuejs/eslint-plugin-vue
+  version: v10.10.0
+  license: MIT
+  type: build
+
+"esbuild":
+  url: https://github.com/evanw/esbuild
+  version: v0.28.2
+  license: MIT
+  type: build
+
+"fs-extra":
+  url: https://github.com/jprichardson/node-fs-extra
+  version: v11.4.0
+  license: MIT
+  type: build
+
+"glob":
+  url: https://github.com/isaacs/node-glob
+  version: v10.5.0
+  license: ISC
+  type: build
+
+"husky":
+  url: https://github.com/typicode/husky
+  version: v9.1.7
+  license: MIT
+  type: build
+
+"less":
+  url: https://github.com/less/less.js
+  version: v4.9.1
+  license: Apache-2.0
+  type: build
+
+"sass":
+  url: https://github.com/sass/dart-sass
+  version: v1.103.1
+  license: MIT
+  type: build
+
+"typescript":
+  url: https://github.com/microsoft/TypeScript
+  version: v5.9.3
+  license: Apache-2.0
+  type: build
+
+"vite":
+  url: https://github.com/vitejs/vite
+  version: v8.1.5
+  license: MIT
+  type: build
+
+"vue-eslint-parser":
+  url: https://github.com/vuejs/vue-eslint-parser
+  version: v10.4.1
+  license: MIT
+  type: build
+
+"vue-tsc":
+  url: https://github.com/vuejs/language-tools
+  version: v2.2.12
+  license: MIT
+  type: build
+
+"@playwright/test":
+  url: https://github.com/microsoft/playwright
+  version: v1.61.1
+  license: Apache-2.0
+  type: test
+
+"@vscode/test-cli":
+  url: https://github.com/Microsoft/vscode-test-cli
+  version: v0.0.15
+  license: MIT
+  type: test
+
+"@vscode/test-electron":
+  url: https://github.com/Microsoft/vscode-test
+  version: v3.0.0
+  license: MIT
+  type: test
+
+"@vue/test-utils":
+  url: https://github.com/vuejs/test-utils
+  version: v2.4.11
+  license: MIT
+  type: test
+
+"jsdom":
+  url: https://github.com/jsdom/jsdom
+  version: v29.1.1
+  license: MIT
+  type: test
+
+"mocha":
+  url: https://github.com/mochajs/mocha
+  version: v11.8.0
+  license: MIT
+  type: test
+
+"@vitest/coverage-v8":
+  url: https://github.com/vitest-dev/vitest
+  version: v4.1.11
+  license: MIT
+  type: test
+
+"vitest":
+  url: https://github.com/vitest-dev/vitest
+  version: v4.1.11
+  license: MIT
+  type: test

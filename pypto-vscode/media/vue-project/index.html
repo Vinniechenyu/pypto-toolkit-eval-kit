@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PyPTO Toolkit</title>
+    <link rel="stylesheet" href="{{staticPath}}/static-assets/icomoon/devui-icon.css" />
+    <link rel="stylesheet" href="{{staticPath}}/static-assets/codicon/codicon.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      window.ascTheme = '{{ascTheme}}';
+      window.ascLang = '{{ascLang}}';
+      window.staticPath = '{{staticPath}}';
+      window.extensionQuery = '{{query}}';
+      window.vscode = globalThis.acquireVsCodeApi && globalThis.acquireVsCodeApi();
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

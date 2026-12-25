@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <oatconfig>
+        <licensefile></licensefile>
+        <policylist>
+            <policy name="projectPolicy" desc="">
+                <policyitem type="license" name="Apache-2.0" path=".*" filefilter="defaultFilter" desc="Dynamically linked by module X"/>
+            </policy>
+        </policylist>
+        <filefilterlist>
+            <filefilter name="defaultFilter" desc="files not to check">
+                <filteritem type="filepath" name="docs/.*.png" desc="filter docs png"/>
+                <filteritem type="filepath" name="docs/.*.gif" desc="filter docs gif"/>
+                <filteritem type="filepath" name="media/vue-project/src/static-assets/.*png" desc="filter static assets png"/>
+                <filteritem type="filepath" name="media/vue-project/src/static-assets/.*gif" desc="filter static assets gif"/>
+                <filteritem type="filepath" name="media/images/logo.png" desc="filter logo png"/>
+                <filteritem type="filepath" name="media/.*.scss" desc="filter style file"/>
+                <filteritem type="filepath" name="src/boot-mock-data/rundata_20251224101343/Pass_37_CodegenPreproc/status" desc="filter sample lock file"/>
+                <filteritem type="filepath" name="LICENSE" desc="filter LICENSE file"/>
+                <filteritem type="filepath" name=".vscodeignore" desc="filter build package ignore config"/>
+                <filteritem type="filepath" name="package-lock.yaml" desc="filter automatically generated lock files."/>
+                <filteritem type="filepath" name="media/vue-project/src/package-lock.yaml" desc="filter automatically generated lock files."/>
+                <filteritem type="filepath" name="Third_Party_Open_Source_Software.*" desc="filter third party declare files."/>
+            </filefilter>
+        </filefilterlist>
+        <licensematcherlist>
+            <licensematcher name="Apache License - 2026" desc="If the scanning result is InvalidLicense, you can define matching rules here. Note that quotation marks must be escaped.">
+                <licensetext name="
+                    Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+                    you may not use this file except in compliance with the License.
+                    You may obtain a copy of the License at
+
+                    http://www.apache.org/licenses/LICENSE-2.0
+
+                    Unless required by applicable law or agreed to in writing, software
+                    distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+                    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+                    See the License for the specific language governing permissions and
+                    limitations under the License.
+                " desc=""/>
+            </licensematcher>
+        </licensematcherlist>
+    </oatconfig>
+</configuration>

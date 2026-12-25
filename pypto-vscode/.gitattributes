@@ -1,0 +1,4 @@
+docs/zh/figures/*.png filter=lfs diff=lfs merge=lfs -text
+docs/zh/figures/*.gif filter=lfs diff=lfs merge=lfs -text
+src/boot-mock-data/rundata_20251224101343/*.json filter=lfs diff=lfs merge=lfs -text
+src/boot-mock-data/rundata_20251224101343/Pass_37_CodegenPreproc/*.json filter=lfs diff=lfs merge=lfs -text
