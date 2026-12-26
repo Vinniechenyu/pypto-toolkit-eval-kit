@@ -29,9 +29,9 @@
 
 ### 第 1 步：下载安装包与测评数据
 
-前往本仓库右侧 **[Releases](../../releases)** 页面，下载以下两个文件：
-1. `pypto-toolkit-2.1.4-alpha2.vsix`（从最新 Release 下载，已编译打包好的完整插件，含全部图标字体与前端优化）
-2. `pypto-evaluation-data.zip`（离线真实测评数据 `glm_0801`，**原始数据未做任何改动**，固定存放于 [v2.1.4-eval.1](../../releases/tag/v2.1.4-eval.1) Release 中）
+前往本仓库右侧 **[Releases](../../releases)** 页面（只有一个最新 Release），下载以下两个文件：
+1. `pypto-toolkit-2.1.4-alpha2.vsix`（已编译打包好的完整插件，含全部图标字体与前端优化）
+2. `pypto-evaluation-data.zip`（离线真实测评数据 `glm_0801`，**原始数据未做任何改动**）
 
 ### 第 2 步：安装 PyPTO Toolkit 插件
 
