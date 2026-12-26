@@ -793,7 +793,11 @@ onMounted(async () => {
     isHaveCSV.value = newValue.parseResult === 'Success' ? true : false;
     if (newValue.parseResult) {
       console.log('newValue.allResultSum', newValue.allResultSum);
-      accuracyReportData.value = newValue.allResultSum;
+      accuracyReportData.value = {
+        ...(newValue.allResultSum || {}),
+        perfSummary: newValue.perfSummary ?? newValue.allResultSum?.perfSummary,
+        passMetrics: newValue.passMetrics ?? newValue.allResultSum?.passMetrics,
+      };
     }
   });
   try {

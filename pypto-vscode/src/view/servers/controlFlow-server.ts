@@ -41,11 +41,21 @@ export class ControlFlowViewServer extends ViewServer<Apis, Refs> implements ICo
       const computeGraphDirPath = data.computeGraphDirPath;
       const flowVerifyPath = data.flowVerifyPath;
       const res: any = await getResDataSum(fileUri, flowVerifyPath, computeGraphDirPath);
-      const perfSummary = this.readSiblingSwimlanePerf(fileUri);
+      const perfSummary = this.readSiblingSwimlanePerf(fileUri, flowVerifyPath);
       const passMetrics = this.readPassDeviationStats(flowVerifyPath);
       if (res && typeof res === 'object') {
-        if (perfSummary) res.perfSummary = perfSummary;
-        if (passMetrics) res.passMetrics = passMetrics;
+        if (perfSummary) {
+          res.perfSummary = perfSummary;
+          if (res.allResultSum && typeof res.allResultSum === 'object') {
+            res.allResultSum.perfSummary = perfSummary;
+          }
+        }
+        if (passMetrics) {
+          res.passMetrics = passMetrics;
+          if (res.allResultSum && typeof res.allResultSum === 'object') {
+            res.allResultSum.passMetrics = passMetrics;
+          }
+        }
       }
       this.setRef('accurancyResult', res);
     };
@@ -126,12 +136,19 @@ export class ControlFlowViewServer extends ViewServer<Apis, Refs> implements ICo
       }
     }
 
-    private readSiblingSwimlanePerf(controlFlowFilePath?: string) {
-      if (!controlFlowFilePath) return null;
+    private readSiblingSwimlanePerf(controlFlowFilePath?: string, flowVerifyPath?: string) {
       try {
-        const dir = path.dirname(controlFlowFilePath);
-        const swimPath = path.join(dir, 'merged_swimlane.json');
-        if (!fs.existsSync(swimPath)) return null;
+        const candidates: string[] = [];
+        if (controlFlowFilePath) {
+          const dir = path.dirname(controlFlowFilePath);
+          candidates.push(path.join(dir, 'merged_swimlane.json'));
+          candidates.push(path.join(path.dirname(dir), 'merged_swimlane.json'));
+        }
+        if (flowVerifyPath) {
+          candidates.push(path.join(path.dirname(flowVerifyPath), 'merged_swimlane.json'));
+        }
+        const swimPath = candidates.find((p) => fs.existsSync(p));
+        if (!swimPath) return null;
         const raw = JSON.parse(fs.readFileSync(swimPath, 'utf-8'));
         const events: any[] = Array.isArray(raw) ? raw : Array.isArray(raw?.traceEvents) ? raw.traceEvents : [];
         let minTs = Infinity;
