@@ -412,7 +412,7 @@ onMounted(() => {
   height: 100%;
   padding: 16px;
   width: 480px;
-  background: var(--control-flow-bg);
+  background: var(--devui-swim-global-bg);
   border-left: 1px solid var(--devui-split-line);
   display: flex;
   flex-direction: column;

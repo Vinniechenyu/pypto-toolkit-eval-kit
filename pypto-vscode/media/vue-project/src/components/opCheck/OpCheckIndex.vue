@@ -19,7 +19,12 @@
     <div class="opcheck-main-content">
       <div v-if="!hasCompareData" class="empty-state">
         <div class="empty-icon">
-          <i class="icon-compare"></i>
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+            <rect x="7" y="10" width="14" height="28" rx="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5" opacity="0.65" />
+            <rect x="27" y="10" width="14" height="28" rx="3" stroke="currentColor" stroke-width="1.5" />
+            <path d="M24 6V42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
+            <path d="M31 19H37M31 24H37M31 29H35" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+          </svg>
         </div>
         <div class="empty-text">{{ t('opCheck.emptyTip') }}</div>
       </div>
@@ -465,7 +470,7 @@ const onCloseDetail = () => {
   min-width: 1200px;
   overflow-x: auto;
   overflow-y: hidden;
-  background-color: var(--devui-base-bg);
+  background-color: var(--devui-swim-global-bg);
 }
 
 .opcheck-main-content {

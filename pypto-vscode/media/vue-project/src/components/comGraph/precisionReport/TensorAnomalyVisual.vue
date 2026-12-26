@@ -99,7 +99,15 @@
             ({{ hotCell.row }},{{ hotCell.col }}) · {{ formatSci(hotCell.maxErr) }}
           </div>
         </div>
-        <div v-else class="empty-vis-tip">当前节点暂无逐元素异常明细（DETAIL）数据</div>
+        <div v-else class="empty-vis-tip">
+          <svg class="empty-vis-icon" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="28" height="28" rx="4" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.55" />
+            <path d="M15.3 6V34M24.7 6V34M6 15.3H34M6 24.7H34" stroke="currentColor" stroke-width="1" opacity="0.22" />
+            <circle cx="20" cy="20" r="6.5" fill="var(--devui-card-bg)" stroke="currentColor" stroke-width="1.3" opacity="0.7" />
+            <path d="M17.2 20.2L19.1 22.1L23 18.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+          </svg>
+          <span>当前节点暂无逐元素异常明细（DETAIL）数据</span>
+        </div>
 
         <div class="tile-colorbar" v-if="parsedItems.length > 0">
           <span class="cb-label">0</span>
@@ -147,7 +155,7 @@
 
     <!-- 4. 真实误差分布直方图（完全由 compareTableData 真实 abAe 统计分桶） -->
     <section class="vis-section">
-      <div class="vis-section-title">详细分布（基于 {{ parsedItems.length }} 条真实异常元素）</div>
+      <div class="vis-section-title">详细分布</div>
       <div class="hist-card">
         <div v-if="histogramBuckets.length > 0" class="hist-real-wrap">
           <div class="hist-bars-row">
@@ -169,7 +177,15 @@
             </div>
           </div>
         </div>
-        <div v-else class="empty-vis-tip">暂无逐元素误差明细可分桶</div>
+        <div v-else class="empty-vis-tip">
+          <svg class="empty-vis-icon" viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+            <path d="M6 31H34" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.55" />
+            <rect x="9" y="21" width="5" height="10" rx="1.5" stroke="currentColor" stroke-width="1.25" stroke-dasharray="2.5 2" opacity="0.45" />
+            <rect x="17.5" y="13" width="5" height="18" rx="1.5" stroke="currentColor" stroke-width="1.25" stroke-dasharray="2.5 2" opacity="0.55" />
+            <rect x="26" y="18" width="5" height="13" rx="1.5" stroke="currentColor" stroke-width="1.25" stroke-dasharray="2.5 2" opacity="0.45" />
+          </svg>
+          <span>暂无逐元素误差明细可分桶</span>
+        </div>
       </div>
     </section>
   </div>
@@ -233,7 +249,7 @@ const realStats = computed(() => {
   const failCount = Number(fParts[0] ?? props.summaryInfo?.fail ?? 0) || 0;
   const warnCount = Number(fParts[1] ?? props.summaryInfo?.warn ?? 0) || 0;
   const tolCnt = Number(fParts[2] ?? props.summaryInfo?.tolCnt ?? 0) || 0;
-  const overCount = failCount + warnCount;
+  const overCount = Math.min(totalCount, Math.max(failCount, warnCount));
   const passCount = Math.max(0, totalCount - overCount);
   return { totalCount, failCount, warnCount, tolCnt, overCount, passCount };
 });
@@ -376,19 +392,19 @@ const hotCell = computed(() => {
 });
 
 const heatColor = (v: number) => {
-  if (v <= 0) return '#272a30';
+  if (v <= 0) return 'var(--devui-dividing-line)';
   if (v >= 0.8) return '#e64c52';
-  if (v >= 0.5) return '#c86042';
-  if (v >= 0.2) return '#d98a3c';
-  return '#6b4932';
+  if (v >= 0.5) return '#e06b4f';
+  if (v >= 0.2) return '#e89b44';
+  return '#e6bc6a';
 };
 
 const tileHeatColor = (v: number) => {
-  if (v <= 0) return '#24262b';
+  if (v <= 0) return 'var(--devui-dividing-line)';
   if (v >= 0.8) return '#e64c52';
-  if (v >= 0.5) return '#c84a4e';
-  if (v >= 0.2) return '#b57b36';
-  return '#6b532f';
+  if (v >= 0.5) return '#de6056';
+  if (v >= 0.2) return '#e89b44';
+  return '#e6bc6a';
 };
 
 // 真实严重性占比
@@ -552,8 +568,9 @@ const histogramBuckets = computed(() => {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    background: rgba(0, 0, 0, 0.25);
-    padding: 4px;
+    background: var(--devui-card-bg);
+    border: 1px solid var(--devui-dividing-line);
+    padding: 5px;
     border-radius: 6px;
   }
 
@@ -571,11 +588,11 @@ const histogramBuckets = computed(() => {
     border: 1px solid transparent;
 
     &:hover {
-      border-color: rgba(255, 255, 255, 0.45);
+      border-color: var(--devui-brand);
     }
 
     &.is-selected {
-      border-color: #ffffff;
+      border-color: var(--devui-title-text);
     }
   }
 
@@ -584,9 +601,10 @@ const histogramBuckets = computed(() => {
     transform: translate(-50%, -120%);
     padding: 2px 8px;
     border-radius: 4px;
-    background: #1f2228;
+    background: var(--devui-card-bg);
     border: 1px solid rgba(230, 100, 101, 0.7);
-    color: #f07677;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    color: #e64c52;
     font-size: 11px;
     font-weight: 500;
     white-space: nowrap;
@@ -610,16 +628,25 @@ const histogramBuckets = computed(() => {
       width: 110px;
       height: 6px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #24262b 0%, #c88d3a 55%, #e64c52 100%);
+      background: linear-gradient(90deg, var(--devui-dividing-line) 0%, #e89b44 55%, #e64c52 100%);
     }
   }
 }
 
 .empty-vis-tip {
-  padding: 20px 0;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   text-align: center;
   font-size: 12px;
   color: var(--devui-aide-text);
+
+  .empty-vis-icon {
+    color: var(--devui-aide-text);
+  }
 }
 
 .severity-summary {

@@ -163,8 +163,11 @@ defineExpose({
               color: var(--precision-tab-unselected-text);
             }
 
-            &.active a {
-              color: var(--precision-tab-selected-text) !important;
+            &.active a,
+            &.active a span,
+            &.active .devui-tabs__nav-content {
+              color: var(--devui-primary-text) !important;
+              font-weight: 500;
             }
           }
         }

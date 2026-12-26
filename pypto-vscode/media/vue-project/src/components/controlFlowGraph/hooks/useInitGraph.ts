@@ -52,7 +52,7 @@ export function useInitGraph(
       {
         type: 'background',
         key: 'my-background', // 为插件指定标识符，方便动态更新
-        backgroundColor: 'var(--control-flow-bg)', // 设置背景色
+        backgroundColor: 'var(--devui-swim-global-bg)', // 设置背景色与泳道图统一
         backgroundRepeat: 'space',
         backgroundPosition: '10px ',
         backgroundSize: 'fit',

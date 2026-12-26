@@ -61,7 +61,7 @@ export const ideLightTheme = new Theme({
     'devui-op-node-selected-value-text': 'rgba(255, 255, 255, 0.9)', // op节点选中颜色
     'devui-node-edge': '#aeaeae', // 节点间连线
     'devui-node-edge-active': '#191919', // 节点间连线
-    'devui-node-selected-bg': '#c9c9c9',
+    'devui-node-selected-bg': '#ffffff',
     'devui-minimap-node-base-color': '#c9c9c9',
     'devui-tensor-node-base-color': '#d3d4dc',
     'devui-tensor-node-light-color': '#5e657a',

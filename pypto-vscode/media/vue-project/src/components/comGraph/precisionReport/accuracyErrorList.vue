@@ -33,7 +33,13 @@
       />
     </div>
 
-    <div v-if="tableData.length === 0" class="empty-tip">暂无精度异常记录</div>
+    <div v-if="tableData.length === 0" class="empty-tip">
+      <svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+        <rect x="7" y="7" width="26" height="26" rx="5" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.5" />
+        <path d="M14 20.5L18.2 24.5L26 16.5" stroke="#52c41a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+      </svg>
+      <span>暂无精度异常记录</span>
+    </div>
 
     <!-- 视图 1：按 Tensor 分组（默认，一眼看清错在哪几个 Tensor、各多少次迭代） -->
     <div v-else-if="viewMode === 'group'" class="list-scroll-body">
@@ -338,6 +344,11 @@ watch(
 
 .empty-tip {
   padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   text-align: center;
   font-size: 12px;
   color: var(--devui-aide-text);
@@ -493,15 +504,10 @@ watch(
   line-height: 17px;
   padding: 0 5px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--devui-card-bg);
   color: var(--devui-aide-text);
   white-space: nowrap;
   flex-shrink: 0;
-
-  &.meta-dtype {
-    color: #73a6ff;
-    background: rgba(49, 122, 247, 0.14);
-  }
 }
 
 .fail-status-tag {

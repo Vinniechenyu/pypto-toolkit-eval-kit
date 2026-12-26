@@ -42,11 +42,89 @@ export class ControlFlowViewServer extends ViewServer<Apis, Refs> implements ICo
       const flowVerifyPath = data.flowVerifyPath;
       const res: any = await getResDataSum(fileUri, flowVerifyPath, computeGraphDirPath);
       const perfSummary = this.readSiblingSwimlanePerf(fileUri);
-      if (res && typeof res === 'object' && perfSummary) {
-        res.perfSummary = perfSummary;
+      const passMetrics = this.readPassDeviationStats(flowVerifyPath);
+      if (res && typeof res === 'object') {
+        if (perfSummary) res.perfSummary = perfSummary;
+        if (passMetrics) res.passMetrics = passMetrics;
       }
       this.setRef('accurancyResult', res);
     };
+
+    private parseCsvLine(line: string): string[] {
+      const cols: string[] = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          cols.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    }
+
+    private readPassDeviationStats(flowVerifyPath?: string) {
+      if (!flowVerifyPath) return null;
+      try {
+        const csvPath = path.join(flowVerifyPath, 'verify_graph_result_brief.csv');
+        if (!fs.existsSync(csvPath)) return null;
+        const content = fs.readFileSync(csvPath, 'utf-8');
+        const lines = content.split(/\r?\n/).filter((l) => l.trim().length > 0);
+        if (lines.length < 2) return null;
+
+        const headers = this.parseCsvLine(lines[0]);
+        const idxPhaseB = headers.indexOf('B>PHASE_NAME');
+        const idxResult = headers.indexOf('AB>RESULT');
+        const idxRtolAtol = headers.indexOf('AB>rtol/atol');
+        const idxMre = headers.indexOf('AB>mre');
+        const idxMae = headers.indexOf('AB>mae');
+        if (idxPhaseB < 0) return null;
+
+        const map: Record<
+          string,
+          { maxMre: number; maxMae: number; failRecords: number; totalRecords: number; rtol: string }
+        > = {};
+
+        for (let i = 1; i < lines.length; i++) {
+          const cols = this.parseCsvLine(lines[i]);
+          const phase = cols[idxPhaseB];
+          if (!phase) continue;
+          const result = (idxResult >= 0 ? cols[idxResult] : '').toUpperCase();
+          const mre = idxMre >= 0 ? Number(cols[idxMre]) : NaN;
+          const mae = idxMae >= 0 ? Number(cols[idxMae]) : NaN;
+          const rtolRaw = idxRtolAtol >= 0 ? cols[idxRtolAtol] : '';
+          const rtol = rtolRaw ? rtolRaw.split('/')[0] || '' : '';
+
+          if (!map[phase]) {
+            map[phase] = { maxMre: 0, maxMae: 0, failRecords: 0, totalRecords: 0, rtol };
+          }
+          const rec = map[phase];
+          rec.totalRecords += 1;
+          if (result === 'FAIL' || result === 'EXCEPTION') {
+            rec.failRecords += 1;
+          }
+          if (Number.isFinite(mre) && mre > rec.maxMre) {
+            rec.maxMre = mre;
+          }
+          if (Number.isFinite(mae) && mae > rec.maxMae) {
+            rec.maxMae = mae;
+          }
+          if (!rec.rtol && rtol) {
+            rec.rtol = rtol;
+          }
+        }
+        return map;
+      } catch (err) {
+        console.warn('[ControlFlowViewServer] readPassDeviationStats failed:', err);
+        return null;
+      }
+    }
 
     private readSiblingSwimlanePerf(controlFlowFilePath?: string) {
       if (!controlFlowFilePath) return null;

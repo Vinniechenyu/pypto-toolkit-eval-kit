@@ -162,7 +162,7 @@ const overviewList = computed<AbnormalNodeOverviewListItem[]>(() => [
   },
 ]);
 const overviewListColumns = ref([
-  { field: 'id', header: '', width: 104, minWidth: 104 },
+  { field: 'id', header: '', width: 116, minWidth: 116 },
   { field: 'max', header: 'Max', showOverflowTooltip: true },
   { field: 'min', header: 'Min', showOverflowTooltip: true },
   { field: 'avg', header: 'Avg', showOverflowTooltip: true },
@@ -189,7 +189,8 @@ const overviewListColumns = ref([
     display: flex;
     align-items: center;
     padding: 12px 16px;
-    background-color: var(--benchmark-header-bg);
+    background-color: var(--devui-nest-bg);
+    border-bottom: 1px solid var(--devui-split-line);
     gap: 8px;
 
     .benchmark-label {
@@ -237,7 +238,7 @@ const overviewListColumns = ref([
     align-items: center;
     width: 100%;
     padding: 16px;
-    background-color: var(--benchmark-footer-bg);
+    background-color: var(--devui-category-search-bg);
     box-sizing: border-box;
 
     .benchmark-item-data {

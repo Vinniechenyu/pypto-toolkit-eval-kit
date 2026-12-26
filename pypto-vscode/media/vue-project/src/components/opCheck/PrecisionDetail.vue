@@ -308,7 +308,7 @@ onMounted(() => {
   height: 100%;
   padding: 16px;
   width: 480px;
-  background: var(--control-flow-bg);
+  background: var(--devui-swim-global-bg);
   border-left: 1px solid var(--devui-split-line);
   display: flex;
   flex-direction: column;
@@ -319,13 +319,14 @@ onMounted(() => {
     overflow: hidden;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
 
     .header-text {
       display: flex;
       align-items: center;
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 22px;
       color: var(--devui-title-text);
     }
 
@@ -333,6 +334,7 @@ onMounted(() => {
       font-size: 16px;
       cursor: pointer;
       color: var(--devui-secondary-text);
+      padding: 2px 4px;
       z-index: 1;
 
       &:hover {
@@ -346,9 +348,8 @@ onMounted(() => {
     justify-content: space-between;
     align-items: center;
     margin-top: 12px;
-    padding: 8px 12px;
-    background: var(--control-flow-bg);
-    border-radius: 6px;
+    padding: 0;
+    background: transparent;
 
     .result-left {
       display: flex;
@@ -357,30 +358,39 @@ onMounted(() => {
 
       .result-label {
         font-size: 14px;
-        font-weight: 500;
-        color: var(--devui-primary-text);
+        font-weight: 600;
+        color: var(--devui-title-text);
       }
 
-      .result-tip {
-        font-size: 14px;
-        color: var(--devui-secondary-text);
+      .icon-helping {
+        font-size: 13px;
+        color: var(--devui-aide-text);
         cursor: help;
       }
     }
 
     .result-right {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
-      color: var(--devui-title-text);
+      color: var(--devui-text);
+      border: 1px solid var(--devui-dividing-line);
+      background: transparent;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 
       &:hover {
-        color: var(--devui-brand-active);
+        color: #317af7;
+        border-color: rgba(49, 122, 247, 0.45);
+        background: rgba(49, 122, 247, 0.08);
       }
 
       i {
-        font-size: 16px;
+        font-size: 13px;
       }
     }
   }

@@ -156,7 +156,7 @@ provide(ComGraphReportProvideKey, { graphName, jsonData, rootEmits: emits });
   flex-direction: column;
   gap: 12px;
   border-radius: 0;
-  background-color: var(--control-flow-bg);
+  background-color: var(--devui-card-bg);
   border-left: 1px solid var(--devui-category-search-bg);
   box-sizing: border-box;
 
@@ -254,6 +254,11 @@ provide(ComGraphReportProvideKey, { graphName, jsonData, rootEmits: emits });
 }
 .com-graph-report-standard-tips {
   min-height: unset !important;
-  padding: 4px 8px !important;
+  max-width: 260px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
 }
 </style>

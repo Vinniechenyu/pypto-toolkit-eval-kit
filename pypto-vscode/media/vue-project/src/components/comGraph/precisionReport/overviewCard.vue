@@ -55,12 +55,12 @@ defineProps({
   width: 100%;
   padding: 14px 16px;
   border-radius: 10px;
-  background-color: var(--devui-secondary-button-disabled-bg);
+  background-color: var(--devui-category-search-bg);
   box-sizing: border-box;
   margin-bottom: 14px;
 
   &.footer {
-    background-color: var(--benchmark-footer-bg);
+    background-color: var(--devui-category-search-bg);
   }
 
   .overview-card-item-data {

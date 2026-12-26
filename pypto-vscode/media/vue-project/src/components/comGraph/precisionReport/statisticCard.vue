@@ -71,7 +71,7 @@ const handleCard = () => {
 
 <style lang="scss" scoped>
 @mixin card-bg-style($r, $g, $b) {
-    background: linear-gradient(206.57deg, rgba($r, $g, $b, 0.05), rgba($r, $g, $b, 0) 100%),var(--benchmark-footer-bg);
+    background: linear-gradient(206.57deg, rgba($r, $g, $b, 0.06), rgba($r, $g, $b, 0) 100%), var(--devui-category-search-bg);
 
     &.clickable:hover {
       border-color: rgba($r, $g, $b, 0.55);

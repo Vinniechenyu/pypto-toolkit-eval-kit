@@ -80,21 +80,27 @@
               @click="onItemClick(item, 'left')"
             >
               <div class="item-header">
-                <span class="op-name">{{ item.aOp?.aOpcode || '-' }}</span>
-                <span v-if="item.aOp?.aOpMagic" class="meta-chip">#{{ formatOpMagic(item.aOp.aOpMagic) }}</span>
-                <span v-if="item.sharedRes?.dataType" class="meta-chip meta-dtype">{{ item.sharedRes.dataType }}</span>
-                <span v-if="item.sharedRes?.validShape" class="meta-chip">{{ item.sharedRes.validShape }}</span>
-                <i
-                  :class="['expand-icon', expandedItems.includes(item.id) ? 'icon-chevron-down' : 'icon-chevron-right']"
-                  @click.stop="toggleExpand(item.id)"
-                ></i>
+                <template v-if="item.aOp">
+                  <span class="op-name">{{ item.aOp.aOpcode || '-' }}</span>
+                  <span v-if="item.aOp.aOpMagic" class="meta-chip">#{{ formatOpMagic(item.aOp.aOpMagic) }}</span>
+                  <span v-if="item.sharedRes?.dataType" class="meta-chip meta-dtype">{{ item.sharedRes.dataType }}</span>
+                  <span v-if="item.sharedRes?.validShape" class="meta-chip">{{ item.sharedRes.validShape }}</span>
+                  <i
+                    :class="['expand-icon', expandedItems.includes(item.id) ? 'icon-chevron-down' : 'icon-chevron-right']"
+                    @click.stop="toggleExpand(item.id)"
+                  ></i>
+                </template>
+                <span v-else class="empty-op-placeholder">基准 A 无对应 OP</span>
               </div>
-              <div v-if="expandedItems.includes(item.id)" class="item-detail">
-                <span class="corner-badge">{{ formatOpMagic(item.aOp?.aOpMagic) }}</span>
-                <div class="detail-row" v-for="key in detailFields" :key="key">
-                  <span class="detail-label">{{ getLabelName(key) }}:</span>
-                  <span class="detail-value" :title="getDetailValue(item, key, 'left')">{{ getDetailValue(item, key, 'left') }}</span>
-                </div>
+              <div v-if="expandedItems.includes(item.id)" class="item-detail" :class="{ 'is-empty-detail': !item.aOp }">
+                <template v-if="item.aOp">
+                  <span class="corner-badge">{{ formatOpMagic(item.aOp?.aOpMagic) }}</span>
+                  <div class="detail-row" v-for="key in detailFields" :key="key">
+                    <span class="detail-label">{{ getLabelName(key) }}:</span>
+                    <span class="detail-value" :title="getDetailValue(item, key, 'left')">{{ getDetailValue(item, key, 'left') }}</span>
+                  </div>
+                </template>
+                <div v-else class="empty-detail-hint">基准 A 无对应 OP</div>
               </div>
             </div>
             <div
@@ -109,23 +115,31 @@
               @click="onItemClick(item, 'right')"
             >
               <div :class="['item-header', isFirstFail(item.id) && 'is-first-fail-header']">
-                <span class="op-name">{{ item.bOp?.bOpcode || '-' }}</span>
-                <span v-if="item.bOp?.bOpMagic" class="meta-chip">#{{ formatOpMagic(item.bOp.bOpMagic) }}</span>
-                <span v-if="item.compareRes === 'Fail'" :class="['fail-tag', isFirstFail(item.id) && 'first-fail']">
-                  <img :src="failIconPath" class="fail-icon" />
-                  {{ isFirstFail(item.id) ? '1st Fail' : 'Fail' }}
-                </span>
-                <i
-                  :class="['expand-icon', expandedItems.includes(item.id) ? 'icon-chevron-down' : 'icon-chevron-right']"
-                  @click.stop="toggleExpand(item.id)"
-                ></i>
+                <template v-if="item.bOp">
+                  <span class="op-name">{{ item.bOp.bOpcode || '-' }}</span>
+                  <span v-if="item.bOp.bOpMagic" class="meta-chip">#{{ formatOpMagic(item.bOp.bOpMagic) }}</span>
+                  <span v-if="!item.aOp && item.sharedRes?.dataType" class="meta-chip meta-dtype">{{ item.sharedRes.dataType }}</span>
+                  <span v-if="!item.aOp && item.sharedRes?.validShape" class="meta-chip">{{ item.sharedRes.validShape }}</span>
+                  <span v-if="item.compareRes === 'Fail'" :class="['fail-tag', isFirstFail(item.id) && 'first-fail']">
+                    <img :src="failIconPath" class="fail-icon" />
+                    {{ isFirstFail(item.id) ? '1st Fail' : 'Fail' }}
+                  </span>
+                  <i
+                    :class="['expand-icon', expandedItems.includes(item.id) ? 'icon-chevron-down' : 'icon-chevron-right']"
+                    @click.stop="toggleExpand(item.id)"
+                  ></i>
+                </template>
+                <span v-else class="empty-op-placeholder">对比 B 无对应 OP</span>
               </div>
-              <div v-if="expandedItems.includes(item.id)" class="item-detail">
-                <span class="corner-badge">{{ formatOpMagic(item.bOp?.bOpMagic) }}</span>
-                <div class="detail-row" v-for="key in detailFields" :key="key">
-                  <span class="detail-label">{{ getLabelName(key) }}:</span>
-                  <span class="detail-value" :title="getDetailValue(item, key, 'right')">{{ getDetailValue(item, key, 'right') }}</span>
-                </div>
+              <div v-if="expandedItems.includes(item.id)" class="item-detail" :class="{ 'is-empty-detail': !item.bOp }">
+                <template v-if="item.bOp">
+                  <span class="corner-badge">{{ formatOpMagic(item.bOp?.bOpMagic) }}</span>
+                  <div class="detail-row" v-for="key in detailFields" :key="key">
+                    <span class="detail-label">{{ getLabelName(key) }}:</span>
+                    <span class="detail-value" :title="getDetailValue(item, key, 'right')">{{ getDetailValue(item, key, 'right') }}</span>
+                  </div>
+                </template>
+                <div v-else class="empty-detail-hint">对比 B 无对应 OP</div>
               </div>
             </div>
           </div>
@@ -448,7 +462,7 @@ defineExpose({
   flex-direction: column;
   height: 100%;
   width: 100%;
-  background-color: var(--devui-tab-bg);
+  background-color: var(--devui-swim-global-bg);
 
   .diff-compare-header {
     display: flex;
@@ -458,7 +472,7 @@ defineExpose({
     padding: 8px 12px;
     gap: 8px;
     border-bottom: 1px solid var(--devui-split-line);
-    background: var(--control-flow-bg);
+    background: var(--devui-swim-global-bg);
 
     .header-left {
       color: var(--devui-title-text);
@@ -541,8 +555,8 @@ defineExpose({
       border-radius: 4px;
       margin-right: 8px;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--devui-category-search-bg);
+      border: 1px solid var(--devui-split-line);
       color: var(--devui-aide-text);
     }
   }
@@ -644,13 +658,13 @@ defineExpose({
       border-radius: 8px;
       border: 1.5px solid transparent;
       min-width: 0;
-      background: rgba(255, 255, 255, 0.032);
+      background: var(--devui-category-search-bg);
       position: relative;
       overflow: hidden;
       transition: background-color 0.15s ease, border-color 0.15s ease;
 
       &:hover:not(.empty):not(.expanded) {
-        background: rgba(255, 255, 255, 0.055);
+        background: var(--devui-list-item-hover-bg);
       }
       &::-webkit-scrollbar {
         height: 4px;
@@ -665,22 +679,25 @@ defineExpose({
       }
 
       &.expanded {
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--devui-category-search-bg);
+        border-color: var(--devui-dividing-line);
       }
 
       &.empty {
-        background: var(--control-flow-bg);
+        background: var(--devui-category-search-bg);
+        border: 1px dashed var(--devui-dividing-line);
 
         &.expanded {
-          background: var(--control-flow-bg);
+          background: var(--devui-category-search-bg);
+          border: 1px dashed var(--devui-dividing-line);
         }
       }
 
       &.aop-only {
-        background: rgba(231, 67, 74, 0.12);
+        background: var(--devui-category-search-bg);
 
         &.expanded {
-          background: rgba(231, 67, 74, 0.12);
+          background: var(--devui-category-search-bg);
         }
       }
     }
@@ -693,12 +710,12 @@ defineExpose({
       border-radius: 8px;
       border: 1.5px solid transparent;
       min-width: 0;
-      background: rgba(255, 255, 255, 0.032);
+      background: var(--devui-category-search-bg);
       overflow: hidden;
       transition: background-color 0.15s ease, border-color 0.15s ease;
 
       &:hover:not(.empty):not(.expanded) {
-        background: rgba(255, 255, 255, 0.055);
+        background: var(--devui-list-item-hover-bg);
       }
       &::-webkit-scrollbar {
         height: 4px;
@@ -713,22 +730,25 @@ defineExpose({
       }
 
       &.expanded {
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--devui-category-search-bg);
+        border-color: var(--devui-dividing-line);
       }
 
       &.empty {
-        background: var(--control-flow-bg);
+        background: var(--devui-category-search-bg);
+        border: 1px dashed var(--devui-dividing-line);
 
         &.expanded {
-          background: var(--control-flow-bg);
+          background: var(--devui-category-search-bg);
+          border: 1px dashed var(--devui-dividing-line);
         }
       }
 
       &.bop-only {
-        background: rgba(218, 219, 129, 0.12);
+        background: var(--devui-category-search-bg);
 
         &.expanded {
-          background: rgba(218, 219, 129, 0.12);
+          background: var(--devui-category-search-bg);
         }
       }
     }
@@ -759,16 +779,11 @@ defineExpose({
         line-height: 18px;
         padding: 0 6px;
         border-radius: 4px;
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--devui-card-bg);
         color: var(--devui-aide-text);
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
         flex-shrink: 0;
-
-        &.meta-dtype {
-          color: #73a6ff;
-          background: rgba(49, 122, 247, 0.12);
-        }
       }
 
       .fail-tag {
@@ -781,6 +796,7 @@ defineExpose({
         line-height: 1;
         border-radius: 4px;
         background: rgba(238, 105, 111, 0.2);
+        margin-left: auto;
         flex-shrink: 0;
 
         .fail-icon {
@@ -801,6 +817,31 @@ defineExpose({
         color: var(--devui-aide-text);
         transition: transform 0.2s ease;
         margin-left: auto;
+        flex-shrink: 0;
+      }
+
+      .fail-tag + .expand-icon {
+        margin-left: 4px;
+      }
+
+      .empty-op-placeholder {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--devui-aide-text);
+        opacity: 0.7;
+      }
+    }
+
+    .item-detail.is-empty-detail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+
+      .empty-detail-hint {
+        font-size: 12px;
+        color: var(--devui-aide-text);
+        opacity: 0.65;
       }
     }
 

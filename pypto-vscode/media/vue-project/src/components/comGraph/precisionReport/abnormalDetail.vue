@@ -268,68 +268,53 @@ onMounted(() => {
 
   .detail-magic-id {
     width: 100%;
-    padding: 12px;
-    border: 1px solid var(--devui-secondary-button-border);
-    border-radius: 12px;
-    background-color: var(--devui-secondary-button-disabled-bg);
+    padding: 12px 14px;
+    border-radius: 10px;
+    background-color: var(--devui-category-search-bg);
     position: relative;
     overflow: hidden;
     color: var(--devui-title-text);
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 25%;
-      height: 100%;
-      background-image: radial-gradient(circle, var(--pto-border-default) 1.5px, transparent 1.5px);
-      background-size: 4px 4px;
-      -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
-      mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
-      pointer-events: none;
-    }
+    box-sizing: border-box;
+    flex-shrink: 0;
 
     .magic-id-text {
       display: flex;
       align-items: center;
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 22px;
 
       i {
-        font-size: 16px;
+        font-size: 15px;
         cursor: pointer;
         margin-right: 8px;
+        color: var(--devui-aide-text);
+
+        &:hover {
+          color: var(--devui-title-text);
+        }
       }
     }
 
     .magic-id-tag {
       display: inline-flex;
-      height: 26px;
-      padding: 2px 4px 2px 8px;
-      font-size: 14px;
-      border-radius: 6px;
-      margin: 12px 8px 0 0;
+      align-items: center;
+      height: 22px;
+      padding: 0 7px;
+      font-size: 11px;
+      border-radius: 5px;
+      margin: 8px 8px 0 0;
+      background-color: var(--devui-card-bg);
+      border: 1px solid var(--devui-dividing-line);
+      color: var(--devui-aide-text);
 
       .data-box {
         color: var(--devui-title-text);
-        border-radius: 4px;
-        font-size: 13px;
-        padding: 0 8px;
-        background-color: var(--devui-secondary-button-disabled-bg);
-        border: 1px solid var(--devui-secondary-button-border);
-        margin-left: 4px;
+        font-size: 11px;
+        font-weight: 500;
+        margin-left: 5px;
+        font-variant-numeric: tabular-nums;
       }
-    }
-
-    .dtype {
-      color: rgba(115, 166, 255, 1);
-      border: 1px solid rgba(49, 122, 247, 1);
-    }
-
-    .shape {
-      color: rgba(201, 89, 255, 1);
-      border: 1px solid rgba(138, 33, 188, 1);
     }
   }
 

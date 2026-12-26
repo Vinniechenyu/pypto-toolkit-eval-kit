@@ -24,6 +24,46 @@ import type { SprottyContext } from './context';
 import type { UpdateGraphOptions } from './types';
 
 export function useGraphRenderer(ctx: SprottyContext) {
+  let hasAutoFocusedFail = false;
+
+  const findFirstFailNodeId = (children: any[]): string => {
+    const wrong = (comGraphStore.data.wrongRawMagicList as any) || {};
+    const errorRawList: string[] = (wrong.errorRawMagicList || []).map(String);
+    const excRawList: string[] = (wrong.exceptionRawMagicList || []).map(String);
+    const failMagicList: string[] = (comGraphStore.data.failMagicList || []).map(String);
+    if (errorRawList.length === 0 && excRawList.length === 0 && failMagicList.length === 0) {
+      return '';
+    }
+    const flatNodes: any[] = [];
+    const collect = (list: any[]) => {
+      for (const item of list || []) {
+        if (!item) continue;
+        flatNodes.push(item);
+        if (Array.isArray(item.children) && item.children.length > 0) {
+          collect(item.children);
+        }
+      }
+    };
+    collect(children);
+
+    // 优先按 errorRawMagicList 顺序匹配首个 Fail output tensor
+    for (const raw of errorRawList) {
+      const hit = flatNodes.find((n) => String(n.rawMagic) === raw && n.role === 'output' && !n.isMiddle && n.id);
+      if (hit) return hit.id;
+    }
+    // 其次匹配 exceptionRawMagicList
+    for (const raw of excRawList) {
+      const hit = flatNodes.find((n) => String(n.rawMagic) === raw && n.role === 'output' && !n.isMiddle && n.id);
+      if (hit) return hit.id;
+    }
+    // 再次匹配 failMagicList
+    for (const m of failMagicList) {
+      const hit = flatNodes.find((n) => String(n.magic) === m && n.id);
+      if (hit) return hit.id;
+    }
+    return '';
+  };
+
   // Re-export viewport helpers that graph-renderer needs
   const emitMinimapRenderOver = (viewInfo: { zoom: number; scroll: { x: number; y: number } }) => {
     (window as any).ascEventBus.emit(`${ctx.renderType}_render-over`, [
@@ -168,6 +208,22 @@ export function useGraphRenderer(ctx: SprottyContext) {
     }
     if (!sprottyGraph.children) return;
     fitGraphToScreen();
+
+    // 首次加载且未指定特定 nodeMagic 时，若存在精度 Fail 节点，自动居中聚焦到首个 Fail 节点
+    if (!hasAutoFocusedFail && !nodeMagic) {
+      const firstFailId = findFirstFailNodeId(ctx.modelSource.model?.children || sprottyGraph.children);
+      if (firstFailId) {
+        hasAutoFocusedFail = true;
+        setTimeout(() => {
+          comGraphStore.data.centerNodeActionFunc?.([firstFailId], true, false, 1);
+          ctx.modelSource.actionDispatcher.dispatch({
+            kind: 'elementSelected',
+            selectedElementsIDs: [firstFailId],
+            deselectedElementsIDs: [],
+          } as any);
+        }, 160);
+      }
+    }
   };
 
   const updateGraph = (isDark: boolean, option?: UpdateGraphOptions) => {

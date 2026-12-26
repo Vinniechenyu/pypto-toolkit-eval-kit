@@ -589,8 +589,8 @@ const openAccuracyReport = () => {
   showAccuracyReport.value = !showAccuracyReport.value;
 };
 
-// 点击精度执行报告中的pass block，高亮对应PATH节点
-const handleBlockClick = (item, activeType) => {
+// 点击精度执行报告中的pass block，高亮对应PATH节点并自动聚焦
+const handleBlockClick = async (item, activeType) => {
   if (!graph) return;
 
   // 清除之前的高亮状态
@@ -747,8 +747,16 @@ const handleBlockClick = (item, activeType) => {
     focusNodeId = targetNodes[0].id;
   }
 
-  graph.focusElement(focusNodeId);
-  graph.draw();
+  await graph.draw();
+  if (focusNodeId) {
+    const currentZoom = typeof graph.getZoom === 'function' ? graph.getZoom() : 1;
+    if (currentZoom < 0.85 && typeof graph.zoomTo === 'function') {
+      await graph.zoomTo(0.9, { duration: 200 });
+      zoom.value = 90;
+      isActive.value = false;
+    }
+    await graph.focusElement(focusNodeId, { duration: 280 });
+  }
 };
 
 // 根据handleBlockClick的数据高亮对应PATH节点的边框
@@ -856,7 +864,7 @@ onUnmounted(() => {
   display: flex;
   height: 100%;
   box-sizing: border-box;
-  background-color: var(--control-flow-bg);
+  background-color: var(--devui-swim-global-bg);
   position: relative;
 }
 
@@ -917,7 +925,15 @@ onUnmounted(() => {
     color: var(--devui-icon);
   }
 
-  &:hover,
+  &:hover:not(.active) {
+    background-color: var(--devui-input-hover-bg);
+
+    .devui-icon__container,
+    .search-svg-icon {
+      color: var(--devui-title-text);
+    }
+  }
+
   &.active {
     background-color: rgba(49, 122, 247, 0.18);
     border: 1px solid rgba(49, 122, 247, 0.55);

@@ -156,7 +156,7 @@ const onExpandChange = () => {
   display: flex;
   padding: 9px 16px;
   flex-direction: column;
-  background-color: var(--control-flow-bg);
+  background-color: var(--devui-swim-global-bg);
   border-right: 1px solid var(--devui-split-line);
   box-sizing: border-box;
   transition: width 0.3s ease, padding 0.3s ease;
@@ -206,36 +206,41 @@ const onExpandChange = () => {
   }
   .compare-item {
     height: 66px;
-    padding: 12px 16px;
-    border-bottom: none;
+    padding: 12px 14px;
+    border-radius: 8px;
     display: flex;
     flex-direction: column;
     cursor: pointer;
     position: relative;
     overflow: hidden;
+    transition: background-color 0.15s ease;
 
-    &:hover,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 1px;
+      background-color: var(--devui-dividing-line);
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    &:last-child::after,
+    &:hover::after,
+    &.active::after,
+    &:has(+ .compare-item:hover)::after,
+    &:has(+ .compare-item.active)::after {
+      opacity: 0;
+    }
+
+    &:hover:not(.active) {
+      background: var(--devui-list-item-hover-bg);
+    }
+
     &.active {
-      border-radius: 8px;
-      background: var(--pto-background);
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 50%;
-        height: 50%;
-        background-image: radial-gradient(circle, var(--devui-split-line) 1.5px, transparent 1.5px);
-        background-size: 4px 4px;
-        -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%),
-          linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
-        mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%),
-          linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
-        -webkit-mask-composite: source-in;
-        mask-composite: intersect;
-        pointer-events: none;
-      }
+      background: var(--devui-category-search-bg);
     }
 
     .item-header {

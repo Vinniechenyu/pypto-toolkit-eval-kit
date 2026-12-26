@@ -134,7 +134,7 @@
                         :x2="activeChartPoint.x"
                         :y1="activeChartPoint.y"
                         :y2="svgH"
-                        class="focus-vline"
+                        :class="['focus-vline', `vline-${activeChartPoint.primaryStatus}`]"
                         vector-effect="non-scaling-stroke"
                       />
 
@@ -152,18 +152,15 @@
                       />
                     </svg>
 
-                    <!-- 选中节点双层圆环（外圈描边 + 中心实心圆，永远正圆） -->
+                    <!-- 选中节点精致圆点（颜色与状态严格一致） -->
                     <div
                       v-if="activeChartPoint"
-                      class="focus-point-ring"
-                      :class="{ 'is-fail': activeChartPoint.isAbnormal }"
+                      :class="['focus-point-ring', `status-${activeChartPoint.primaryStatus}`]"
                       :style="{
                         left: `${activeChartPoint.xPct}%`,
                         top: `${activeChartPoint.yPct}%`,
                       }"
-                    >
-                      <span class="focus-point-core"></span>
-                    </div>
+                    ></div>
                   </div>
 
                   <!-- 底部 Pass 点阵条（扩大点击热区 + 邻域鱼眼微动效） -->
@@ -240,7 +237,6 @@
                   <span class="dev-value" :class="{ 'is-fail': activeChartPoint.isAbnormal }">
                     {{ activeChartPoint.deviationText }}
                   </span>
-                  <span v-if="activeChartPoint.isAbnormal" class="dev-arrow-pill">↑</span>
                 </div>
                 <div class="info-card-sub">
                   {{ activeChartPoint.deviationSubText }}
@@ -272,7 +268,11 @@
             <!-- 整体收纳在一个卡片内的 Pass 列表 -->
             <div v-if="showPassList" class="pass-list-card">
               <div v-if="overviewList.length === 0" class="pass-list-empty">
-                暂无{{ activeFilterLabel }}记录
+                <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+                  <rect x="6" y="7" width="24" height="22" rx="4" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.5" />
+                  <path d="M12 15H24M12 20H20" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+                </svg>
+                <span>暂无{{ activeFilterLabel }}记录</span>
               </div>
               <div v-else class="overview-blocks" ref="blocksContainerRef">
                 <template v-for="item in overviewList" :key="`${item.index}_${item.pass_name}`">
@@ -510,23 +510,47 @@ const chartPoints = computed(() => {
           ? 'PASS'
           : 'SKIP';
 
-    // 基于真实 Pass 校验状态定位（绝不伪造偏差数值）
+    const shortLabel = formatPassIndex(item.index);
+    const fullName = item.pass_name ? `${shortLabel}_${item.pass_name}` : shortLabel;
+    const realMetric = (props.data as any)?.passMetrics?.[fullName];
+
+    const fmtErr = (n: number): string => {
+      if (!Number.isFinite(n)) return '/';
+      if (n === 0) return '0';
+      const abs = Math.abs(n);
+      if (abs >= 1e4 || abs < 1e-3) return n.toExponential(2);
+      if (abs >= 10) return Number(n.toFixed(2)).toString();
+      return Number(n.toFixed(4)).toString();
+    };
+
+    // 基于 verify_graph_result_brief.csv 真实 MRE/MAE 定位与展示（绝不伪造数值）
     let ratio = 0.94;
-    let deviationText = '未校验';
-    let deviationSubText = '该 Pass 未执行精度校验';
-    if (isAbnormal) {
-      if (item.isFirstFail || item.isFirstExce) {
-        ratio = 0.06;
-        deviationText = '1st FAIL';
-        deviationSubText = '首个精度校验未通过 Pass';
+    let deviationText = '/';
+    let deviationSubText = '未参与精度校验';
+    if (realMetric && realMetric.totalRecords > 0) {
+      const mre = Number(realMetric.maxMre) || 0;
+      const mae = Number(realMetric.maxMae) || 0;
+      // 对数映射 1e-6 -> 0.92, 1e-2 -> 0.08
+      if (mre <= 0) {
+        ratio = 0.92;
       } else {
-        ratio = 0.16;
-        deviationText = primaryStatus;
-        deviationSubText = '超出容差阈值';
+        const logVal = Math.log10(mre);
+        const clamped = Math.min(Math.max(logVal, -6), -2);
+        ratio = 0.92 - ((clamped - -6) / 4) * 0.84;
       }
+      deviationText = `MRE ${fmtErr(mre)}`;
+      if (realMetric.failRecords > 0) {
+        deviationSubText = `MAE ${fmtErr(mae)} · ${realMetric.failRecords}/${realMetric.totalRecords} 项异常`;
+      } else {
+        deviationSubText = `MAE ${fmtErr(mae)} · ${realMetric.totalRecords} 项均通过`;
+      }
+    } else if (isAbnormal) {
+      ratio = item.isFirstFail || item.isFirstExce ? 0.08 : 0.16;
+      deviationText = primaryStatus;
+      deviationSubText = item.isFirstFail ? '首个精度校验未通过 Pass' : '超出容差阈值';
     } else if (primaryStatus === 'PASS') {
-      ratio = 0.88;
-      deviationText = 'PASS';
+      ratio = 0.92;
+      deviationText = '0';
       deviationSubText = '精度校验通过';
     }
 
@@ -534,8 +558,6 @@ const chartPoints = computed(() => {
     const y = padT + plotH * ratio;
     const xPct = (x / svgW) * 100;
     const yPct = (y / svgH) * 100;
-    const shortLabel = formatPassIndex(item.index);
-    const fullName = item.pass_name ? `${shortLabel}_${item.pass_name}` : shortLabel;
     const isActive = selectedBlock.value
       ? selectedBlock.value.pass_name === item.pass_name && selectedBlock.value.index === item.index
       : Boolean(item.isFirstFail || item.isFirstExce);
@@ -785,7 +807,7 @@ defineExpose({ scrollToSection });
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  background: var(--control-flow-bg);
+  background: var(--devui-card-bg);
   border-left: 1px solid var(--devui-category-search-bg);
   padding: 20px;
   color: var(--devui-text);
@@ -932,7 +954,7 @@ defineExpose({ scrollToSection });
     font-size: 14px;
     line-height: 20px;
     font-weight: 600;
-    color: var(--devui-title-text);
+    color: var(--devui-primary-text);
     margin-bottom: 12px;
   }
 
@@ -942,7 +964,8 @@ defineExpose({ scrollToSection });
     gap: 6px;
     font-size: 12px;
     line-height: 18px;
-    color: var(--devui-aide-text);
+    font-weight: 400;
+    color: var(--devui-secondary-text);
     margin-bottom: 8px;
 
     &.sub-heading-spaced {
@@ -971,7 +994,7 @@ defineExpose({ scrollToSection });
         display: inline-flex;
         align-items: center;
         gap: 3px;
-        color: var(--devui-aide-text);
+        color: var(--devui-secondary-text);
         transition: color 0.15s ease;
 
         .pass-list-chevron {
@@ -980,14 +1003,14 @@ defineExpose({ scrollToSection });
       }
 
       &:hover .pass-list-toggle-btn {
-        color: var(--devui-title-text);
+        color: var(--devui-primary-text);
       }
     }
 
     .help-icon {
       font-size: 12px;
       cursor: pointer;
-      color: var(--devui-aide-text);
+      color: var(--devui-secondary-text);
     }
   }
 
@@ -1038,15 +1061,16 @@ defineExpose({ scrollToSection });
     .card-label {
       font-size: 12px;
       line-height: 18px;
-      color: var(--devui-aide-text);
+      font-weight: 400;
+      color: var(--devui-secondary-text);
       margin-bottom: 8px;
       white-space: nowrap;
     }
 
     .card-value {
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 24px;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 32px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1057,7 +1081,7 @@ defineExpose({ scrollToSection });
       color: #e66465;
     }
     &.card-skip .card-value {
-      color: var(--devui-title-text);
+      color: var(--devui-primary-text);
     }
 
     .card-status-icon {
@@ -1092,7 +1116,6 @@ defineExpose({ scrollToSection });
       }
 
       &.icon-skip {
-        border-radius: 6px;
         background-color: rgba(179, 179, 179, 0.14);
         i {
           color: rgba(179, 179, 179, 0.8);
@@ -1112,20 +1135,22 @@ defineExpose({ scrollToSection });
   .chart-legend {
     display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
     font-size: 12px;
-    line-height: 16px;
-    color: var(--devui-aide-text);
+    line-height: 18px;
+    color: var(--devui-secondary-text);
     margin-bottom: 14px;
+    overflow: hidden;
 
     .legend-item {
       display: inline-flex;
       flex-direction: row;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .legend-swatch {
@@ -1164,7 +1189,7 @@ defineExpose({ scrollToSection });
     flex-shrink: 0;
     font-size: 12px;
     line-height: 1;
-    color: var(--devui-aide-text);
+    color: var(--devui-secondary-text);
     font-variant-numeric: tabular-nums;
   }
 
@@ -1194,9 +1219,19 @@ defineExpose({ scrollToSection });
     }
 
     .focus-vline {
-      stroke: rgba(230, 100, 101, 0.45);
+      stroke: rgba(133, 139, 148, 0.45);
       stroke-dasharray: 2 3;
       stroke-width: 1;
+
+      &.vline-FAIL {
+        stroke: rgba(230, 100, 101, 0.5);
+      }
+      &.vline-EXCEPTION {
+        stroke: rgba(233, 157, 66, 0.5);
+      }
+      &.vline-PASS {
+        stroke: rgba(124, 201, 97, 0.5);
+      }
     }
 
     .trend-segment {
@@ -1208,31 +1243,34 @@ defineExpose({ scrollToSection });
 
   .focus-point-ring {
     position: absolute;
-    width: 14px;
-    height: 14px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     transform: translate(-50%, -50%);
-    border: 1.5px solid #7cc961;
-    background: rgba(124, 201, 97, 0.16);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border: 1.5px solid var(--devui-category-search-bg);
+    background: #767d87;
+    box-shadow: 0 0 0 3px rgba(133, 139, 148, 0.22);
     pointer-events: none;
+    transition: left 0.15s ease, top 0.15s ease;
 
-    .focus-point-core {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+    &.status-PASS {
       background: #7cc961;
+      box-shadow: 0 0 0 3px rgba(124, 201, 97, 0.24);
     }
 
-    &.is-fail {
-      border-color: #e66465;
-      background: rgba(230, 100, 101, 0.2);
+    &.status-FAIL {
+      background: #e66465;
+      box-shadow: 0 0 0 3px rgba(230, 100, 101, 0.26);
+    }
 
-      .focus-point-core {
-        background: #e66465;
-      }
+    &.status-EXCEPTION {
+      background: #e99d42;
+      box-shadow: 0 0 0 3px rgba(233, 157, 66, 0.26);
+    }
+
+    &.status-SKIP {
+      background: #767d87;
+      box-shadow: 0 0 0 3px rgba(133, 139, 148, 0.22);
     }
   }
 
@@ -1414,7 +1452,8 @@ defineExpose({ scrollToSection });
     .info-card-label {
       font-size: 12px;
       line-height: 18px;
-      color: var(--devui-aide-text);
+      font-weight: 400;
+      color: var(--devui-secondary-text);
       margin-bottom: 8px;
     }
 
@@ -1425,10 +1464,10 @@ defineExpose({ scrollToSection });
       margin-bottom: 6px;
 
       .pass-id {
-        font-size: 18px;
-        line-height: 22px;
-        font-weight: 600;
-        color: var(--devui-title-text);
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+        color: var(--devui-primary-text);
       }
 
       .badge-first-fail {
@@ -1438,6 +1477,8 @@ defineExpose({ scrollToSection });
         border-radius: 4px;
         background: rgba(230, 100, 101, 0.18);
         color: #f07677;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .badge-pass {
@@ -1453,13 +1494,13 @@ defineExpose({ scrollToSection });
         padding: 1px 6px;
         border-radius: 4px;
         background: rgba(153, 153, 153, 0.18);
-        color: var(--devui-aide-text);
+        color: var(--devui-secondary-text);
       }
 
       .dev-value {
-        font-size: 18px;
-        line-height: 22px;
-        font-weight: 600;
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
         color: #7cc961;
         font-variant-numeric: tabular-nums;
 
@@ -1484,8 +1525,8 @@ defineExpose({ scrollToSection });
 
     .info-card-sub {
       font-size: 12px;
-      line-height: 16px;
-      color: var(--devui-aide-text);
+      line-height: 18px;
+      color: var(--devui-secondary-text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1501,6 +1542,11 @@ defineExpose({ scrollToSection });
 
   .pass-list-empty {
     padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     text-align: center;
     font-size: 12px;
     color: var(--devui-aide-text);
@@ -1508,12 +1554,13 @@ defineExpose({ scrollToSection });
 }
 
 .overview-blocks {
-  padding: 6px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  max-height: 220px;
+  gap: 6px;
+  max-height: 240px;
   overflow-y: auto;
+  box-sizing: border-box;
 
   &::-webkit-scrollbar {
     width: 5px;
@@ -1534,10 +1581,12 @@ defineExpose({ scrollToSection });
   }
 
   .block {
-    height: 30px;
+    min-height: 32px;
+    flex-shrink: 0;
+    box-sizing: border-box;
     border-radius: 6px;
     font-size: 12px;
-    padding: 0 10px 0 8px;
+    padding: 4px 10px;
     border: 1px solid transparent;
     border-left-width: 2px;
     display: flex;
@@ -1646,27 +1695,34 @@ defineExpose({ scrollToSection });
   .perf-label {
     font-size: 12px;
     line-height: 18px;
-    color: var(--devui-aide-text);
+    font-weight: 400;
+    color: var(--devui-secondary-text);
     margin-bottom: 8px;
   }
 
   .perf-value {
-    font-size: 20px;
-    line-height: 24px;
-    font-weight: 600;
-    color: var(--devui-title-text);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    color: var(--devui-primary-text);
     font-variant-numeric: tabular-nums;
 
     .perf-unit {
       font-size: 14px;
-      font-weight: 500;
-      color: var(--devui-title-text);
+      font-weight: 400;
+      color: var(--devui-secondary-text);
     }
 
     &.value-cube {
+      font-size: 18px;
+      line-height: 20px;
+      font-weight: 700;
       color: var(--cube-rate-cycle-text, #73c0de);
     }
     &.value-vector {
+      font-size: 18px;
+      line-height: 20px;
+      font-weight: 700;
       color: var(--vec-rate-cycle-text, #7cc961);
     }
   }

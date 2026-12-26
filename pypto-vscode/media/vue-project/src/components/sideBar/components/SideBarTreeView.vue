@@ -65,7 +65,19 @@
               <!-- 节点图标（文件夹/文件） -->
               <i v-if="nodeData.type === 'dir' && !nodeData.executeTime" class="icon-folder-new"></i>
               <i v-if="nodeData.fileType === 'computeGraph'" class="icon-json"></i>
-              <i v-if="nodeData.fileType === 'opCheck'" class="icon-diagnose"></i>
+              <svg
+                v-if="nodeData.fileType === 'opCheck'"
+                class="sidebar-custom-icon"
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect x="1.8" y="3.2" width="4.4" height="9.6" rx="1.2" stroke="currentColor" stroke-width="1.2" />
+                <rect x="9.8" y="3.2" width="4.4" height="9.6" rx="1.2" stroke="currentColor" stroke-width="1.2" />
+                <path d="M8 1.8V14.2" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="1.8 1.6" />
+              </svg>
               <i v-if="nodeData.fileType === 'taskCheck'" class="icon-diagnose"></i>
               <i v-if="nodeData.extname === 'json'" class="icon-file"></i>
             </div>

@@ -121,7 +121,7 @@
                     @click="onItemClick(item, 'left')"
                   >
                     <div class="card-sub-header">
-                      <span class="sub-title">编译结果 · 基准 A</span>
+                      <span class="card-sub-title">编译结果 · 基准 A</span>
                       <span v-if="selectedItemId === item.id && selectedSource === 'left'" class="sub-state-active">已选中</span>
                       <span v-else class="sub-action-hint">查看详情 ›</span>
                     </div>
@@ -148,7 +148,7 @@
                     @click="onItemClick(item, 'right')"
                   >
                     <div class="card-sub-header">
-                      <span class="sub-title">上板结果 · 对比 B</span>
+                      <span class="card-sub-title">上板结果 · 对比 B</span>
                       <span v-if="selectedItemId === item.id && selectedSource === 'right'" class="sub-state-active">已选中</span>
                       <span v-else class="sub-action-hint">查看详情 ›</span>
                     </div>
@@ -493,7 +493,7 @@ defineExpose({
   flex-direction: column;
   height: 100%;
   width: 100%;
-  background-color: var(--control-flow-bg);
+  background-color: var(--devui-swim-global-bg);
 
   .task-diff-header {
     display: flex;
@@ -503,7 +503,7 @@ defineExpose({
     padding: 8px 12px;
     gap: 8px;
     border-bottom: 1px solid var(--devui-split-line);
-    background: var(--control-flow-bg);
+    background: var(--devui-swim-global-bg);
 
     .header-left {
       color: var(--devui-title-text);
@@ -585,8 +585,8 @@ defineExpose({
       border-radius: 4px;
       margin-right: 8px;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--devui-category-search-bg);
+      border: 1px solid var(--devui-split-line);
       color: var(--devui-aide-text);
     }
   }
@@ -657,21 +657,21 @@ defineExpose({
     .task-box {
       border-radius: 8px;
       border: 1.5px solid transparent;
-      background: rgba(255, 255, 255, 0.032);
+      background: var(--devui-category-search-bg);
       overflow: hidden;
       transition: background-color 0.15s ease, border-color 0.15s ease;
 
       &:hover {
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--devui-list-item-hover-bg);
       }
 
       &.has-selection {
-        background: rgba(255, 255, 255, 0.045);
+        background: var(--devui-category-search-bg);
       }
 
       &.collapsed-selected {
         border-color: var(--devui-brand);
-        background: rgba(49, 122, 247, 0.12);
+        background: rgba(49, 122, 247, 0.1);
       }
 
       .box-header {
@@ -715,7 +715,7 @@ defineExpose({
             gap: 4px;
             padding: 1px 7px;
             border-radius: 4px;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--devui-card-bg);
             color: var(--devui-aide-text);
 
             .info-label {
@@ -796,10 +796,10 @@ defineExpose({
             flex: 1;
             min-width: 280px;
             border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--devui-dividing-line);
             padding: 10px 14px 12px;
             cursor: pointer;
-            background: rgba(255, 255, 255, 0.035);
+            background: var(--devui-card-bg);
             transition: background-color 0.15s ease, border-color 0.15s ease;
 
             .card-sub-header {
@@ -808,9 +808,11 @@ defineExpose({
               justify-content: space-between;
               padding-bottom: 8px;
               margin-bottom: 6px;
-              border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+              border-bottom: 1px solid var(--devui-dividing-line);
 
-              .sub-title {
+              .card-sub-title {
+                margin: 0;
+                padding: 0;
                 font-size: 11px;
                 font-weight: 500;
                 color: var(--devui-aide-text);
@@ -826,16 +828,17 @@ defineExpose({
               .sub-state-active {
                 font-size: 11px;
                 font-weight: 500;
-                color: #73a6ff;
+                color: #317af7;
               }
             }
 
             &:hover:not(.active) {
-              background: rgba(255, 255, 255, 0.06);
-              border-color: rgba(255, 255, 255, 0.18);
+              background: var(--devui-card-bg);
+              border-color: var(--devui-line);
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 
               .sub-action-hint {
-                color: #73a6ff;
+                color: #317af7;
                 opacity: 1;
                 transform: translateX(2px);
               }
@@ -843,7 +846,7 @@ defineExpose({
 
             &.active {
               border: 1.5px solid var(--devui-brand);
-              background: rgba(49, 122, 247, 0.12);
+              background: rgba(49, 122, 247, 0.07);
 
               .data-label {
                 color: var(--devui-aide-text);
