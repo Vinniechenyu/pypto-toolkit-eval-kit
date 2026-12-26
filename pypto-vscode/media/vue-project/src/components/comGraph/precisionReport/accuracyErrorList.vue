@@ -57,10 +57,7 @@
             <span class="meta-chip" v-if="grp.validShape">{{ grp.validShape }}</span>
           </div>
           <div class="group-right">
-            <span class="fail-status-tag">
-              <img :src="failIconPath" class="fail-icon" />
-              {{ grp.items.length }} Fail
-            </span>
+            <span class="group-count-badge">{{ grp.items.length }}</span>
           </div>
         </div>
 
@@ -416,6 +413,25 @@ watch(
 
     .group-right {
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+
+      .group-count-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 20px;
+        padding: 0 7px;
+        border-radius: 999px;
+        background: var(--devui-nest-bg);
+        color: var(--devui-secondary-text);
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        box-sizing: border-box;
+      }
     }
   }
 

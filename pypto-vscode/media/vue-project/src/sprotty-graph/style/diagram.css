@@ -617,6 +617,19 @@ circle {
   }
 }
 
+@keyframes precision-op-wave-ripple {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+    stroke-width: 1.5px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.035, 1.09);
+    stroke-width: 0.75px;
+  }
+}
+
 .precision-anomaly-glow {
   filter: drop-shadow(0 0 6px rgba(230, 83, 89, 0.32));
 }
@@ -625,4 +638,10 @@ circle {
   transform-box: fill-box;
   transform-origin: center;
   animation: precision-wave-ripple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.precision-anomaly-op-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: precision-op-wave-ripple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }

@@ -791,99 +791,75 @@ function getAccuracyErrorBorder(
   if (!opTagError) {
     return null;
   }
-  const accuracyErrorBorderOuterColor = node.selected ? 'rgba(31,85,181,0.3)' : 'rgba(231,67,74,0.3)';
-  const accuracyErrorBorderInnerColor = node.selected ? 'rgba(31,85,181,1)' : 'rgba(231,67,74,1)';
-  const accuracyErrorBorderOuterSW = 2;
-  const accuracyErrorBorderInnerSW = 4;
   const accuracyErrorBorderInnerRx = 8;
-  const accuracyErrorBorderOuterRx = accuracyErrorBorderInnerRx + accuracyErrorBorderInnerSW / 2 + accuracyErrorBorderOuterSW / 2;
-  const accuracyErrorBorderOuterOffset = accuracyErrorBorderInnerSW + accuracyErrorBorderOuterSW;
   const linkSvgPath = window.staticPath + '/static-assets/accurancy-abnormal.svg';
-  const accuracyErrorIconSize = 16;
   const isFirstErrorNode = Number(node.magic) === failOpMagicList[0];
-  const currentLanguage = (window as any).ascLang;
-  const firstErrorText = currentLanguage === 'zh' ? '首错节点' : 'First Error Node';
-  const firstErrorFontSize = 12;
-  const firstErrorTextWidth = getTextWidth(firstErrorText, firstErrorFontSize);
-  const bubbleIconPadding = 2;
-  const bubbleTextGap = 4;
-  const bubbleWidth = isFirstErrorNode
-    ? accuracyErrorIconSize + bubbleIconPadding * 2 + bubbleTextGap + firstErrorTextWidth
-    : accuracyErrorIconSize + bubbleIconPadding * 2;
-  const bubbleHeight = accuracyErrorIconSize + bubbleIconPadding * 2;
-  const bubbleX = rectWidth + accuracyErrorBorderOuterOffset / 2 + 4;
-  const bubbleY = -accuracyErrorIconSize / 2 - bubbleIconPadding;
+  const tagLabel = isFirstErrorNode ? '1st Fail' : 'Fail';
+  const tagWidth = isFirstErrorNode ? 74 : 52;
+  const tagHeight = 22;
+  const iconSize = 14;
+  const tagX = rectWidth + 10;
+  const tagY = 4;
+  const iconX = tagX + 7;
+  const iconY = tagY + (tagHeight - iconSize) / 2;
+  const iconFilter = 'brightness(0) saturate(100%) invert(58%) sepia(42%) saturate(1650%) hue-rotate(314deg) brightness(96%) contrast(96%)';
   return (
     <g>
-      <rect
-        width={rectWidth + accuracyErrorBorderOuterOffset}
-        height={rectHeight + accuracyErrorBorderOuterOffset}
-        rx={accuracyErrorBorderOuterRx}
-        fill="transparent"
-        style={{
-          transform: `translate(-${accuracyErrorBorderOuterOffset / 2}px, -${accuracyErrorBorderOuterOffset / 2}px)`,
-          stroke: accuracyErrorBorderOuterColor,
-          strokeWidth: String(accuracyErrorBorderOuterSW),
-        }}
-      ></rect>
-      <rect
-        width={rectWidth}
-        height={rectHeight}
-        rx={accuracyErrorBorderInnerRx}
-        fill="transparent"
-        style={{
-          stroke: accuracyErrorBorderInnerColor,
-          strokeWidth: String(accuracyErrorBorderInnerSW),
-        }}
-      ></rect>
-      <g class-accuracy-error-icon={true}>
+      <g class-precision-anomaly-glow={true}>
         <rect
-          x={bubbleX}
-          y={bubbleY}
-          width={bubbleWidth}
-          height={bubbleHeight}
+          class-precision-anomaly-op-ripple={true}
+          x="0"
+          y="0"
+          width={rectWidth}
+          height={rectHeight}
+          rx={accuracyErrorBorderInnerRx}
+          ry={accuracyErrorBorderInnerRx}
+          fill="none"
+          style={{ stroke: '#E65359', strokeWidth: '1.5px', pointerEvents: 'none' }}
+        ></rect>
+        <rect
+          x="0"
+          y="0"
+          width={rectWidth}
+          height={rectHeight}
+          rx={accuracyErrorBorderInnerRx}
+          ry={accuracyErrorBorderInnerRx}
+          fill="none"
+          style={{
+            stroke: node.selected ? '#F26C70' : '#E65359',
+            strokeWidth: node.selected ? '2px' : '1.5px',
+            pointerEvents: 'none',
+          }}
+        ></rect>
+      </g>
+      <g class-accuracy-error-icon={true} class-accuracy-error-tag={true} style-cursor="pointer" style-pointer-events="all">
+        <rect
+          x={tagX}
+          y={tagY}
+          width={tagWidth}
+          height={tagHeight}
           rx="4"
-          fill="rgba(255,200,0,0.3)"
+          ry="4"
+          style={{ fill: 'rgba(238, 105, 111, 0.2)' }}
         ></rect>
         <image
           href={linkSvgPath}
-          x={bubbleX + bubbleIconPadding}
-          y={-accuracyErrorIconSize / 2}
-          width={accuracyErrorIconSize}
-          height={accuracyErrorIconSize}
-          style-cursor="pointer"
-          style-pointer-events="all"
+          x={iconX}
+          y={iconY}
+          width={iconSize}
+          height={iconSize}
+          style={{ filter: iconFilter }}
         ></image>
-        {isFirstErrorNode && (
-          <text
-            x={bubbleX + bubbleIconPadding + accuracyErrorIconSize + bubbleTextGap}
-            y={-accuracyErrorIconSize / 2 + accuracyErrorIconSize / 2}
-            font-size={firstErrorFontSize}
-            fill="rgba(231,67,74,1)"
-            text-anchor="start"
-            dominant-baseline="central"
-            style-pointer-events="none"
-          >{firstErrorText}</text>
-        )}
-        <g class-accuracy-error-tooltip={true}>
-          <rect
-            x={bubbleX - 6}
-            y={bubbleY - 26}
-            width={bubbleWidth + 12}
-            height={20}
-            rx="4"
-            fill="rgba(128,128,128,0.8)"
-          ></rect>
-          <text
-            x={bubbleX + bubbleWidth / 2}
-            y={bubbleY - 16}
-            font-size="12"
-            fill="#fff"
-            text-anchor="middle"
-            dominant-baseline="central"
-            style-pointer-events="none"
-          >Fail</text>
-        </g>
+        <text
+          x={iconX + iconSize + 5}
+          y={tagY + tagHeight / 2 + 0.5}
+          font-size="12"
+          font-weight="500"
+          style={{ fill: 'rgba(238, 105, 111, 1)' }}
+          text-anchor="start"
+          dominant-baseline="central"
+          style-pointer-events="none"
+        >{tagLabel}</text>
       </g>
     </g>
   );
@@ -972,7 +948,6 @@ export class AstgrOpView extends RectangularNodeView {
         style={isCallOperation ? { cursor: 'pointer' } : undefined}
         on-dblclick={isCallOperation ? handleDoubleClick : undefined}
       >
-        {accuracyErrorBorderNode}
         {rectNode}
         {rectBgNode}
         <rect
@@ -991,6 +966,7 @@ export class AstgrOpView extends RectangularNodeView {
         {!isMiniType && opSign}
         {!isMiniType && context.renderChildren(node, args)}
         {!isMiniType && !node.isTokenNode && badgeDom}
+        {accuracyErrorBorderNode}
       </g>
     );
   }
