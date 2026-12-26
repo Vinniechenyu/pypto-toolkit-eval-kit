@@ -129,7 +129,7 @@ code --new-window --extensionDevelopmentPath="$(pwd)/pypto-vscode"
 
 ---
 
-## 四、本版本核心体验优化清单（100% 真实数据驱动，零 Mock）
+## 四、核心体验优化清单（100% 真实数据驱动，零 Mock）
 
 - **深浅色双主题全量适配**
   - 全面消除写死的深色/偏蓝背景与文字颜色，统一接入 `var(--devui-swim-global-bg)`、`var(--devui-card-bg)`、`var(--devui-category-search-bg)`、`var(--devui-primary-text)`、`var(--devui-secondary-text)` 等双主题 Token，在 VS Code / Antigravity IDE 的 **深色主题** 与 **浅色主题** 下均保持清晰一致的层次与对比度。
@@ -143,10 +143,10 @@ code --new-window --extensionDevelopmentPath="$(pwd)/pypto-vscode"
   - 控制流卡片 `1st Fail` 移至外侧右上角，与计算图 `Fail` 标签视觉完全统一；点击 `1st Fail` 或 `PATH0` 跳转计算图时，自动放大并居中选中该计算图的首个 Fail 节点。
   - 后端 `controlFlow-server.ts` 接入同目录 `merged_swimlane.json` 真实性能耗时解析（无 PMU 字段诚实显示 `/`）。
 - **计算图 & 精度报告**
-  - 异常 Tensor 节点保留原头部，新增贴合轮廓（含底部波浪）的红色边框、柔和红晕与外扩涟漪动效，并配可点击直达详情的 `Fail` / `Exception` 标签；浅色模式下选中节点保持纯白底色。
+  - 异常 Tensor / OP 节点保留原头部，统一为贴合轮廓的红色边框、柔和红晕与外扩涟漪动效，并配可点击直达详情的 `Fail` / `1st Fail` / `Exception` 标签；浅色模式下选中节点保持纯白底色。
   - 新增「异常可视化」Tab（`TensorAnomalyVisual.vue`）：基于真实 `validShape` + `OFFSET` 渲染坐标误差热力图、告警/失败分布条（修正 `fail`/`warn` 重叠计数）、误差直方图与文字定位结论，限制 Tooltip 最大宽度避免撑破视野。
   - 精度明细对比表与概览表统一为 **基准 (Golden) / 实测 (Actual)**，合并位置列、前置绝对误差列、自动标出 `Max` 最大误差行，并同步优化自定义排序弹窗与选中 Tab 字体对比度。
-  - 异常列表支持搜索与平铺/按 Tensor 分组下拉切换，自动解析真实 Tensor 变量名并精简 `loop` 坐标。
+  - 异常列表支持搜索与平铺/按 Tensor 分组下拉切换，自动解析真实 Tensor 变量名并精简 `loop` 坐标，分组头右侧仅显示数量。
   - 修复右侧抽屉展开时小地图双重偏移及左上角 KPI 与换行搜索栏重叠问题。
 - **OP Check & Task Check**
   - 统一深浅色面板底色（对齐泳道图更深沉的 `#1f1f1f` / 浅色 `#ffffff`）、中性卡片层级与 `14px` 缩进弱分割线（hover/选中时自动淡出），`Fail` / `1st Fail` 标签统一靠右对齐。
